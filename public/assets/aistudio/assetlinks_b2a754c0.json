@@ -1,0 +1,8 @@
+[{
+      "relation": ["delegate_permission/common.handle_all_urls"],
+      "target": {
+        "namespace": "android_app",
+        "package_name": "studio.ai.silly_arrow_escape.twa",
+        "sha256_cert_fingerprints": ["09:FA:A2:7C:CE:0F:11:3F:1A:22:E5:F5:BA:3F:D8:2C:69:57:66:E9:05:8C:D8:D3:0A:7F:FB:67:1F:46:69:C2"]
+      }
+    }]

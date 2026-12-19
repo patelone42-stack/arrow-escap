@@ -1,0 +1,452 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Fredoka", ui-rounded, ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+@layer base {
+  html,
+  body {
+    overscroll-behavior: none;
+    -webkit-tap-highlight-color: transparent;
+    touch-action: manipulation;
+  }
+
+  body {
+    font-family: var(--font-sans);
+    background-color: #E8F3FF;
+    background-image:
+      radial-gradient(circle at 16% 12%, #CBEBFF 0%, transparent 46%),
+      radial-gradient(circle at 86% 24%, #ECE3FF 0%, transparent 48%),
+      radial-gradient(circle at 75% 88%, #FFE2EA 0%, transparent 50%),
+      linear-gradient(165deg, #DCF0FF 0%, #F2ECFF 52%, #FFEAF0 100%);
+    color: #3D2822;
+    min-height: 100dvh;
+    padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom)
+      env(safe-area-inset-left);
+  }
+
+  h1, h2, h3, .font-display {
+    font-family: var(--font-display);
+  }
+}
+
+.title-stroke {
+  color: #FFF6DC;
+  -webkit-text-stroke: 1.5px #5B2C24;
+  text-shadow: 0 3px 0 #5B2C24, 0 5px 10px rgba(91, 44, 36, 0.22);
+}
+
+.victory-title-stroke {
+  color: #FFF9EB;
+  -webkit-text-stroke: 1.4px #5B2C24;
+  text-shadow: 0 3px 0 #5B2C24, 0 4px 10px rgba(91, 44, 36, 0.18);
+}
+
+@keyframes tile-settle {
+  0% {
+    opacity: 0;
+    transform: translateY(-22px);
+  }
+  72% {
+    opacity: 1;
+    transform: translateY(1.5px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes panel-enter {
+  0% {
+    opacity: 0;
+    transform: translateY(-6px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes board-swap-in {
+  0% {
+    opacity: 0;
+    transform: translate3d(20px, 0, 0) scale(0.97);
+  }
+  70% {
+    opacity: 1;
+    transform: translate3d(-2px, 0, 0) scale(1.006);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+@keyframes victory-card-pop {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 22px, 0) scale(0.86);
+  }
+  60% {
+    opacity: 1;
+    transform: translate3d(0, -4px, 0) scale(1.03);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+@keyframes cta-breathe {
+  0%, 100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.03);
+  }
+}
+
+@keyframes sparkle-twinkle {
+  0%, 100% {
+    opacity: 0.25;
+    transform: scale(0.65) rotate(0deg);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.15) rotate(22deg);
+  }
+}
+
+@keyframes star-settle {
+  0% {
+    opacity: 0;
+    transform: scale(1.7) translateY(-18px) rotate(-18deg);
+  }
+  65% {
+    opacity: 1;
+    transform: scale(0.9) translateY(3px) rotate(6deg);
+  }
+  85% {
+    transform: scale(1.06) translateY(-2px) rotate(-2deg);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) translateY(0) rotate(0deg);
+  }
+}
+
+@keyframes journey-pop {
+  0% {
+    opacity: 0;
+    transform: scale(0.92);
+  }
+  70% {
+    opacity: 1;
+    transform: scale(1.02);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes score-bump {
+  0% {
+    transform: translateY(0);
+  }
+  35% {
+    transform: translateY(-2.5px) scale(1.1);
+  }
+  100% {
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes delta-float {
+  0% {
+    opacity: 0;
+    transform: translateY(4px) scale(0.9);
+  }
+  20% {
+    opacity: 1;
+    transform: translateY(-2px) scale(1.05);
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-14px) scale(0.95);
+  }
+}
+
+@keyframes bump-0 {
+  0% { transform: translateY(0) scale(1); }
+  28% { transform: translateY(-8px) scale(0.97, 1.05); }
+  58% { transform: translateY(2.5px) scale(1.04, 0.96); }
+  100% { transform: translateY(0) scale(1); }
+}
+
+@keyframes bump-1 {
+  0% { transform: translateX(0) scale(1); }
+  28% { transform: translateX(8px) scale(1.05, 0.97); }
+  58% { transform: translateX(-2.5px) scale(0.96, 1.04); }
+  100% { transform: translateX(0) scale(1); }
+}
+
+@keyframes bump-2 {
+  0% { transform: translateY(0) scale(1); }
+  28% { transform: translateY(8px) scale(0.97, 1.05); }
+  58% { transform: translateY(-2.5px) scale(1.04, 0.96); }
+  100% { transform: translateY(0) scale(1); }
+}
+
+@keyframes bump-3 {
+  0% { transform: translateX(0) scale(1); }
+  28% { transform: translateX(-8px) scale(1.05, 0.97); }
+  58% { transform: translateX(2.5px) scale(0.96, 1.04); }
+  100% { transform: translateX(0) scale(1); }
+}
+
+@keyframes nudge-0 {
+  0%, 15% { transform: translateY(0); }
+  40% { transform: translateY(-4px); }
+  100% { transform: translateY(0); }
+}
+
+@keyframes nudge-1 {
+  0%, 15% { transform: translateX(0); }
+  40% { transform: translateX(4px); }
+  100% { transform: translateX(0); }
+}
+
+@keyframes nudge-2 {
+  0%, 15% { transform: translateY(0); }
+  40% { transform: translateY(4px); }
+  100% { transform: translateY(0); }
+}
+
+@keyframes nudge-3 {
+  0%, 15% { transform: translateX(0); }
+  40% { transform: translateX(-4px); }
+  100% { transform: translateX(0); }
+}
+
+@keyframes pop-in {
+  0% {
+    opacity: 0;
+    transform: translateY(6px) scale(0.97);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes lane-wake {
+  0% {
+    opacity: 0.6;
+    transform: scale(0.94);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1.02);
+  }
+}
+
+@keyframes ribbon-confetti {
+  0% {
+    opacity: 0;
+    transform: translateY(-8px) scale(0.8);
+  }
+  30% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+  100% {
+    opacity: 0.85;
+    transform: translateY(4px) scale(1);
+  }
+}
+
+@keyframes particle-burst {
+  0% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(var(--px, 0px), var(--py, 0px), 0) scale(0.2);
+  }
+}
+
+@keyframes confetti-fall {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, -24px, 0) rotate(0deg) scale(0.85);
+  }
+  12% {
+    opacity: 1;
+  }
+  85% {
+    opacity: 0.95;
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(var(--cx, 0px), 240px, 0) rotate(var(--cr, 300deg)) scale(0.9);
+  }
+}
+
+@keyframes heart-pop {
+  0% {
+    transform: scale(1);
+    opacity: 1;
+  }
+  35% {
+    transform: scale(1.38) rotate(-10deg);
+    opacity: 0.9;
+  }
+  100% {
+    transform: scale(0.88) rotate(0deg);
+    opacity: 0.45;
+  }
+}
+
+@keyframes hint-pulse {
+  0%, 100% {
+    transform: translateY(-2px) scale(1);
+  }
+  50% {
+    transform: translateY(-3px) scale(1.035);
+  }
+}
+
+@keyframes tile-escape-pop {
+  0% {
+    transform: scale(1);
+  }
+  30% {
+    transform: scale(1.06);
+  }
+  100% {
+    transform: scale(0.98);
+  }
+}
+
+@keyframes bonk-ring {
+  0% {
+    opacity: 0.8;
+    transform: scale(0.65);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1.32);
+  }
+}
+
+@keyframes mascot-wobble {
+  0%, 100% {
+    transform: rotate(0deg) translateY(0);
+  }
+  25% {
+    transform: rotate(-6deg) translateY(-2px);
+  }
+  50% {
+    transform: rotate(5deg) translateY(0);
+  }
+  75% {
+    transform: rotate(-3deg) translateY(-1px);
+  }
+}
+
+.animate-tile-settle {
+  animation: tile-settle 280ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.animate-panel-enter {
+  animation: panel-enter 280ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.animate-board-swap-in {
+  animation: board-swap-in 260ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.animate-star-settle {
+  animation: star-settle 340ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.animate-journey-pop {
+  animation: journey-pop 220ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.animate-score-bump {
+  animation: score-bump 200ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.animate-delta-float {
+  animation: delta-float 550ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.animate-bump-0 { animation: bump-0 230ms cubic-bezier(0.25, 1, 0.5, 1); }
+.animate-bump-1 { animation: bump-1 230ms cubic-bezier(0.25, 1, 0.5, 1); }
+.animate-bump-2 { animation: bump-2 230ms cubic-bezier(0.25, 1, 0.5, 1); }
+.animate-bump-3 { animation: bump-3 230ms cubic-bezier(0.25, 1, 0.5, 1); }
+
+.animate-nudge-0 { animation: nudge-0 240ms cubic-bezier(0.25, 1, 0.5, 1); }
+.animate-nudge-1 { animation: nudge-1 240ms cubic-bezier(0.25, 1, 0.5, 1); }
+.animate-nudge-2 { animation: nudge-2 240ms cubic-bezier(0.25, 1, 0.5, 1); }
+.animate-nudge-3 { animation: nudge-3 240ms cubic-bezier(0.25, 1, 0.5, 1); }
+
+.animate-pop-in { animation: pop-in 220ms cubic-bezier(0.22, 1, 0.36, 1) forwards; }
+.animate-lane-wake { animation: lane-wake 320ms ease-out forwards; }
+.animate-ribbon-confetti { animation: ribbon-confetti 480ms cubic-bezier(0.22, 1, 0.36, 1) both; }
+.animate-particle-burst { animation: particle-burst 400ms cubic-bezier(0.22, 1, 0.36, 1) forwards; }
+.animate-confetti-fall { animation: confetti-fall 1350ms cubic-bezier(0.18, 0.55, 0.35, 1) forwards; }
+.animate-heart-pop { animation: heart-pop 340ms cubic-bezier(0.22, 1, 0.36, 1) both; }
+.animate-hint-pulse { animation: hint-pulse 950ms ease-in-out infinite; }
+.animate-bonk-ring { animation: bonk-ring 340ms ease-out forwards; }
+.animate-mascot-wobble { animation: mascot-wobble 560ms ease-in-out; }
+.animate-victory-card-pop { animation: victory-card-pop 420ms cubic-bezier(0.22, 1, 0.36, 1) both; }
+.animate-cta-breathe { animation: cta-breathe 1400ms ease-in-out infinite; }
+.animate-sparkle-twinkle { animation: sparkle-twinkle 1200ms ease-in-out infinite; }
+
+.game-btn {
+  transition: transform 110ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 110ms ease, filter 120ms ease;
+  touch-action: manipulation;
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-tile-settle,
+  .animate-panel-enter,
+  .animate-board-swap-in,
+  .animate-star-settle,
+  .animate-journey-pop,
+  .animate-score-bump,
+  .animate-delta-float,
+  .animate-bump-0,
+  .animate-bump-1,
+  .animate-bump-2,
+  .animate-bump-3,
+  .animate-nudge-0,
+  .animate-nudge-1,
+  .animate-nudge-2,
+  .animate-nudge-3,
+  .animate-pop-in,
+  .animate-lane-wake,
+  .animate-ribbon-confetti,
+  .animate-particle-burst,
+  .animate-confetti-fall,
+  .animate-heart-pop,
+  .animate-hint-pulse,
+  .animate-bonk-ring,
+  .animate-mascot-wobble,
+  .animate-victory-card-pop,
+  .animate-cta-breathe,
+  .animate-sparkle-twinkle {
+    animation: none !important;
+    transition: none !important;
+  }
+}

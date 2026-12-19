@@ -1,0 +1,8 @@
+{
+  "name": "Silly Arrow Escape",
+  "description": "A playful tactical puzzle game where you clear quirky arrows off the board in the right order.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

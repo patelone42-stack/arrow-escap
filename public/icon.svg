@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128">
+  <defs>
+    <linearGradient id="bg-grad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#FFF7E2" />
+      <stop offset="100%" stop-color="#F7DFB4" />
+    </linearGradient>
+    <linearGradient id="arrow-grad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#FFE66D" />
+      <stop offset="100%" stop-color="#F5A623" />
+    </linearGradient>
+  </defs>
+
+  <!-- Outer Bevel Frame -->
+  <rect x="6" y="6" width="116" height="116" rx="30" fill="#C99F67" />
+  <rect x="6" y="6" width="116" height="110" rx="30" fill="url(#bg-grad)" stroke="#5B2C24" stroke-width="5" />
+  <rect x="15" y="15" width="98" height="92" rx="22" fill="#FFFDF7" opacity="0.65" />
+
+  <!-- Cute Golden Arrow Mascot -->
+  <g transform="rotate(40 64 62)">
+    <path
+      d="M64 18 L96 53 H78 V96 C78 101 74 105 69 105 H59 C54 105 50 101 50 96 V53 H32 Z"
+      fill="url(#arrow-grad)"
+      stroke="#5B2C24"
+      stroke-width="6"
+      stroke-linejoin="round"
+    />
+    <!-- Highlight -->
+    <path
+      d="M44 48 L64 26 L71 33.5"
+      fill="none"
+      stroke="#FFF9D6"
+      stroke-width="4"
+      stroke-linecap="round"
+    />
+    <!-- Eyes & Smile -->
+    <circle cx="56.5" cy="60" r="4.2" fill="#5B2C24" />
+    <circle cx="71.5" cy="60" r="4.2" fill="#5B2C24" />
+    <circle cx="48.5" cy="66" r="3.5" fill="#FF8A75" opacity="0.7" />
+    <circle cx="79.5" cy="66" r="3.5" fill="#FF8A75" opacity="0.7" />
+    <path
+      d="M57 69 Q64 76 71 69"
+      fill="none"
+      stroke="#5B2C24"
+      stroke-width="4"
+      stroke-linecap="round"
+    />
+  </g>
+</svg>
